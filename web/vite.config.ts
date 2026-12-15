@@ -87,8 +87,15 @@ export default defineConfig({
     outDir: 'dist',
     assetsDir: 'assets',
     sourcemap: true,
+    // The CSS minifier drops banners such as Bootstrap's, which `comments.legal` below does not cover for CSS,
+    // so ship the licence text of every bundled dependency alongside the assets (not under a dot-directory, which
+    // proxies commonly refuse to serve).
+    license: { fileName: 'assets/third-party-licenses.md' },
     rolldownOptions: {
       output: {
+        // Vite turns legal comments off whenever it minifies. Keep the `@license` / `/*!` notices of bundled
+        // third-party code (MIT and similar require them to ship with the distributed assets).
+        comments: { legal: true },
         // Vendor libraries get their own long-cached chunks. A group only ends up in
         // the entry's static imports if the entry itself imports it, so editor
         // (CodeMirror) and graph (React Flow, ELK) code stays on the lazy routes.
