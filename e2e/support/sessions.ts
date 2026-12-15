@@ -8,8 +8,7 @@ export interface Session {
 
 const b64url = (value: object) => Buffer.from(JSON.stringify(value)).toString('base64url');
 
-// The React app decodes the token's claims (the signature is never checked); Ember reads the
-// stored fields.
+// The app decodes the token's claims (the signature is never checked).
 const session = (username: string, scmContext: string, scope: string[]): Session => ({
   username,
   scope,

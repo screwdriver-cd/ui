@@ -1,6 +1,5 @@
 import { expect, test } from '@playwright/test';
 import { benchUrl, ensureGraphServer, GRAPH } from './graph-server';
-import { REACT_ONLY } from '../support/ember';
 
 // Layout time budgets. "ready" = bench page mounted until every React Flow node is measured and visible,
 // i.e. decorate + ELK layout (Web Worker) + first render. Budgets are ~5-10x the numbers measured on a
@@ -27,7 +26,7 @@ test.beforeAll(async () => {
 });
 
 for (const [fixture, budget] of Object.entries(BUDGETS)) {
-  test(`${fixture} is laid out and rendered within ${budget.ms}ms`, REACT_ONLY, async ({ page }) => {
+  test(`${fixture} is laid out and rendered within ${budget.ms}ms`, async ({ page }) => {
     const errors: string[] = [];
 
     page.on('pageerror', e => errors.push(e.message));
@@ -42,7 +41,7 @@ for (const [fixture, budget] of Object.entries(BUDGETS)) {
   });
 }
 
-test('layout runs off the main thread: the page stays responsive while the stress graph lays out', REACT_ONLY, async ({ page }) => {
+test('layout runs off the main thread: the page stays responsive while the stress graph lays out', async ({ page }) => {
   await page.addInitScript(() => {
     // Longest gap between animation frames while the graph is loading.
     const w = window as unknown as { __maxGap: number };

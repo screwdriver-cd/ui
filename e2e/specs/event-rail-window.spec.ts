@@ -4,7 +4,6 @@ import { EventFeed } from '../support/event-feed';
 import { EventRail } from '../support/pages/event-rail';
 import { expect, test } from '../support/app';
 import type { RequestLogEntry } from '../support/route-table';
-import { REACT_ONLY } from '../support/ember';
 
 const eventUrl = (id: number) => `/v2/pipelines/${PIPELINE_ID}/events/${id}`;
 const isEventList = (e: RequestLogEntry) => /^\/pipelines\/\d+\/events$/.test(e.path);
@@ -43,7 +42,7 @@ const settle = (rail: EventRail) =>
   );
 
 test.describe('event rail window', () => {
-  test('trimming old pages keeps the card under the pointer where it was', REACT_ONLY, async ({ page, api }) => {
+  test('trimming old pages keeps the card under the pointer where it was', async ({ page, api }) => {
     new EventFeed(400).register(api);
     await page.goto(eventUrl(300));
     const rail = new EventRail(page);
@@ -100,7 +99,7 @@ test.describe('event rail window', () => {
     expect(maxJump).toBeLessThanOrEqual(40);
   });
 
-  test('scrolling back up re-fetches pages that were trimmed, without gaps', REACT_ONLY, async ({ page, api }) => {
+  test('scrolling back up re-fetches pages that were trimmed, without gaps', async ({ page, api }) => {
     new EventFeed(400).register(api);
     await page.goto(eventUrl(300));
     const rail = new EventRail(page);
@@ -179,7 +178,7 @@ test.describe('event rail performance', () => {
   });
 });
 
-test.describe('event rail build requests', REACT_ONLY, () => {
+test.describe('event rail build requests', () => {
   test.use({ appConfig: { BUILD_RELOAD_TIMER: 300 } });
 
   test('only visible, running cards poll; completed and off-screen cards do not', async ({ page, api }) => {

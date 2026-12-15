@@ -1,5 +1,4 @@
 import { expect, test } from '../support/app';
-import { REACT_ONLY } from '../support/ember';
 
 // Meaningful only with E2E_ENFORCE_CSP=1 against a server that sends the production CSP (the Docker
 // image, or `E2E_CSP=1 vite preview` as CI runs it); without it the browser bypasses CSP. When it is
@@ -35,7 +34,7 @@ test.describe('content security policy', () => {
   }
 });
 
-test.describe('layout worker', REACT_ONLY, () => {
+test.describe('layout worker', () => {
   test('runs as a Web Worker under the page CSP (no main-thread fallback)', async ({ page }) => {
     const workers: string[] = [];
 

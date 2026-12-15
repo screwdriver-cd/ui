@@ -1,6 +1,5 @@
 import { expect, test } from '../support/app';
 import { BUILD_ID, BUILD_URL, registerBuild } from '../support/fixtures';
-import { REACT_ONLY } from '../support/ember';
 
 test.describe('job latest build route', () => {
   test('/pipelines/:id/jobs/:name lands on the latest build, with the status filter', async ({ page, api }) => {
@@ -20,7 +19,7 @@ test.describe('job latest build route', () => {
     await expect(page).toHaveURL(new RegExp(`/pipelines/4/builds/${BUILD_ID}/steps/test$`));
   });
 
-  test('says so when the job has no build', REACT_ONLY, async ({ page, api }) => {
+  test('says so when the job has no build', async ({ page, api }) => {
     api.get('/pipelines/4/jobs/:name/latestBuild', () => [404, { message: 'none' }]);
     await page.goto('/pipelines/4/jobs/ghost');
     await expect(page.getByText('No build found for job ghost.')).toBeVisible();
@@ -42,7 +41,7 @@ test.describe('job latest build route', () => {
 test.describe('tail-first logs', () => {
   const TOTAL = 6000;
 
-  test('a long finished step opens at its tail and pages upward without refetching', REACT_ONLY, async ({ page, api }) => {
+  test('a long finished step opens at its tail and pages upward without refetching', async ({ page, api }) => {
     registerBuild(api, { lines: TOTAL });
     api.get('/builds/:id/steps/:step/logs', ({ queryParams }) => {
       const from = Number(queryParams.from ?? 0);

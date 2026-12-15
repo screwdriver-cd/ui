@@ -1,5 +1,4 @@
 import { expect, test } from '../support/app';
-import { REACT_ONLY } from '../support/ember';
 
 const result = (i: number) => ({
   id: 200 + i,
@@ -18,8 +17,8 @@ test.describe('search', () => {
     });
   });
 
-  test('typing and pressing Enter searches', REACT_ONLY, async ({ page, api }) => {
-    // React only: Ember has no search box on the page itself, only in the header (see header.spec.ts).
+  test('typing and pressing Enter searches', async ({ page, api }) => {
+    // The search page has its own box, separate from the header's (see header.spec.ts).
     await page.goto('/search');
     await page.getByRole('searchbox', { name: 'Search Screwdriver pipelines' }).fill('repo');
     await page.getByRole('searchbox', { name: 'Search Screwdriver pipelines' }).press('Enter');
@@ -35,8 +34,8 @@ test.describe('search', () => {
     await expect(page.getByText('org/repo-1')).toBeVisible();
   });
 
-  test('Enter pressed to confirm an IME candidate does not search', REACT_ONLY, async ({ page, api }) => {
-    // React only: Ember has no search box on the page itself, only in the header (see header.spec.ts).
+  test('Enter pressed to confirm an IME candidate does not search', async ({ page, api }) => {
+    // The search page has its own box, separate from the header's (see header.spec.ts).
     await page.goto('/search');
     const input = page.getByRole('searchbox', { name: 'Search Screwdriver pipelines' });
 
@@ -66,8 +65,8 @@ test.describe('search', () => {
     { width: 1440, height: 900 },
     { width: 1920, height: 1080 }
   ]) {
-    // React only: no page scroll is a rewrite requirement (Ember scrolls the page).
-    test(`does not scroll the page at ${viewport.width}x${viewport.height}`, REACT_ONLY, async ({ page, api }) => {
+    // The page itself must not scroll: only its inner regions do.
+    test(`does not scroll the page at ${viewport.width}x${viewport.height}`, async ({ page, api }) => {
       api.get('/pipelines', () => [200, Array.from({ length: 50 }, (_v, i) => result(i))]);
       await page.setViewportSize(viewport);
       await page.goto('/search?query=repo');

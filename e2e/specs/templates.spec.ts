@@ -1,7 +1,6 @@
 import { expect, test } from '../support/app';
 import { registerTemplates } from '../support/fixtures';
 import { expectNoPageScroll, VIEWPORTS } from '../support/no-scroll';
-import { REACT_ONLY } from '../support/ember';
 
 test.describe('templates', () => {
   test('/templates lands on the pipeline template list', async ({ page, api }) => {
@@ -28,7 +27,7 @@ test.describe('templates', () => {
   });
 
   for (const viewport of VIEWPORTS) {
-    test(`does not scroll the page at ${viewport.width}x${viewport.height}`, REACT_ONLY, async ({ page, api }) => {
+    test(`does not scroll the page at ${viewport.width}x${viewport.height}`, async ({ page, api }) => {
       registerTemplates(api);
       await page.setViewportSize(viewport);
       await page.goto('/templates/job/chef/publish');

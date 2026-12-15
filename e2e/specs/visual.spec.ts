@@ -2,7 +2,6 @@ import type { Page } from '@playwright/test';
 import { expect, test } from '../support/app';
 import { registerTemplates } from '../support/fixtures';
 import type { RouteTable } from '../support/route-table';
-import { REACT_ONLY } from '../support/ember';
 
 /**
  * Visual regression for the screens this suite owns, in English, Japanese and
@@ -124,7 +123,7 @@ async function open(page: Page, api: RouteTable, screen: Screen, locale: string)
   await page.waitForLoadState('networkidle');
 }
 
-test.describe('visual regression', REACT_ONLY, () => {
+test.describe('visual regression', () => {
   test.skip(!ENABLED, 'set E2E_VISUAL=1 to run (see e2e/README.md)');
 
   for (const screen of SCREENS) {
@@ -149,7 +148,7 @@ test.describe('visual regression', REACT_ONLY, () => {
   }
 });
 
-test.describe('no horizontal overflow in Japanese and pseudo-locale layouts', REACT_ONLY, () => {
+test.describe('no horizontal overflow in Japanese and pseudo-locale layouts', () => {
   test.skip(!ENABLED, 'part of the visual suite: set E2E_VISUAL=1');
 
   for (const screen of SCREENS) {

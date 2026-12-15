@@ -1,4 +1,4 @@
-// Mock API data, first copied from the Ember app's test fixtures so e2e does not depend on them.
+// Mock API data, modelled on the fixtures of the UI this suite replaced.
 
 export const INVALID_PIPELINE_ID = 0;
 export const PARENT_PIPELINE_ID = 1;

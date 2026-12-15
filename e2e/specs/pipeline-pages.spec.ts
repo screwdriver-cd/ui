@@ -3,7 +3,6 @@ import { DEFAULT_EVENT_ID } from '../support/mocks/events';
 import { PARENT_PIPELINE_ID, PIPELINE_ID, PIPELINE_WITH_NO_EVENTS_ID, INVALID_PIPELINE_ID } from '../support/mocks/pipeline';
 import { expect, test } from '../support/app';
 import { expectNoPageScroll, VIEWPORTS } from '../support/no-scroll';
-import { REACT_ONLY } from '../support/ember';
 
 const base = `/v2/pipelines/${PIPELINE_ID}`;
 
@@ -14,7 +13,7 @@ test.describe('pipeline pages (v2)', () => {
     await expect(page.locator('.event-card.highlighted')).toBeVisible();
   });
 
-  test('an unknown pipeline shows an error', REACT_ONLY, async ({ page }) => {
+  test('an unknown pipeline shows an error', async ({ page }) => {
     await page.goto(`/v2/pipelines/${INVALID_PIPELINE_ID}/events`);
     await expect(page.locator('#pipeline-error')).toBeVisible();
   });
@@ -30,7 +29,7 @@ test.describe('pipeline pages (v2)', () => {
     await expect(page.locator('#invalid-event')).toBeVisible();
   });
 
-  test('the rail buttons and the workflow buttons share one centre line', REACT_ONLY, async ({ page }) => {
+  test('the rail buttons and the workflow buttons share one centre line', async ({ page }) => {
     await page.goto(`${base}/events/${DEFAULT_EVENT_ID}`);
 
     const ids = ['#search-for-event-button', '#start-event-button', '#show-workflow-graph-button', '#show-workflow-table-button', '#restart-event-button'];
@@ -45,7 +44,7 @@ test.describe('pipeline pages (v2)', () => {
     centres.forEach((c, i) => expect(Math.abs(c - (centres[1] as number)), ids[i]).toBeLessThanOrEqual(1));
   });
 
-  test('the first event card starts level with the graph toolbar controls', REACT_ONLY, async ({ page }) => {
+  test('the first event card starts level with the graph toolbar controls', async ({ page }) => {
     await page.goto(`${base}/events/${DEFAULT_EVENT_ID}`);
     await page.locator('.wg-toolbar input').waitFor();
 
@@ -55,7 +54,7 @@ test.describe('pipeline pages (v2)', () => {
     expect(Math.abs((card as { y: number }).y - (control as { y: number }).y)).toBeLessThanOrEqual(1);
   });
 
-  test('the workflow can switch between the graph and the jobs table', REACT_ONLY, async ({ page }) => {
+  test('the workflow can switch between the graph and the jobs table', async ({ page }) => {
     await page.goto(`${base}/events/${DEFAULT_EVENT_ID}`);
     await page.locator('#show-workflow-table-button').click();
     await expect(page.locator('#jobs-page-table')).toBeVisible();
@@ -70,12 +69,12 @@ test.describe('pipeline pages (v2)', () => {
     await expect(page.locator('#event-rail')).toBeVisible();
   });
 
-  test('options redirects to settings', REACT_ONLY, async ({ page }) => {
+  test('options redirects to settings', async ({ page }) => {
     await page.goto(`${base}/options`);
     await expect(page).toHaveURL(new RegExp(`${base}/settings$`));
   });
 
-  test('the jobs page lists the pipeline jobs', REACT_ONLY, async ({ page }) => {
+  test('the jobs page lists the pipeline jobs', async ({ page }) => {
     await page.goto(`${base}/jobs`);
     const table = page.locator('#jobs-page-table');
 
@@ -84,7 +83,7 @@ test.describe('pipeline pages (v2)', () => {
     await expect(table.locator('tr[data-job^="PR-"]')).toHaveCount(0);
   });
 
-  test('the jobs table has the Ember columns, a name filter and a pinned footer', REACT_ONLY, async ({ page }) => {
+  test('the jobs table has its columns, a name filter and a pinned footer', async ({ page }) => {
     await page.goto(`${base}/jobs`);
     const table = page.locator('#jobs-page-table');
 
@@ -98,7 +97,7 @@ test.describe('pipeline pages (v2)', () => {
     await expect(table.locator('tr[data-job="main"]')).toBeVisible();
   });
 
-  test('disabling a job sends the new state', REACT_ONLY, async ({ page, api }) => {
+  test('disabling a job sends the new state', async ({ page, api }) => {
     let body: unknown;
 
     api.put('/jobs/:id', req => {
@@ -113,7 +112,7 @@ test.describe('pipeline pages (v2)', () => {
     await expect.poll(() => body).toEqual({ state: 'DISABLED', stateChangeMessage: 'maintenance' });
   });
 
-  test('secrets list and create', REACT_ONLY, async ({ page, api }) => {
+  test('secrets list and create', async ({ page, api }) => {
     let body: Record<string, unknown> | undefined;
 
     api.post('/secrets', req => {
@@ -131,14 +130,14 @@ test.describe('pipeline pages (v2)', () => {
     await expect.poll(() => body).toMatchObject({ pipelineId: PIPELINE_ID, name: 'JOKER', value: 'ha', allowInPR: false });
   });
 
-  test('tokens list on /tokens and /secrets/tokens', REACT_ONLY, async ({ page }) => {
+  test('tokens list on /tokens and /secrets/tokens', async ({ page }) => {
     await page.goto(`${base}/tokens`);
     await expect(page.locator('#tokens-table')).toContainText('foofoo');
     await page.goto(`${base}/secrets/tokens`);
     await expect(page.locator('#tokens-table')).toContainText('barbar');
   });
 
-  test('creating a token sends the expiry and permission', REACT_ONLY, async ({ page, api }) => {
+  test('creating a token sends the expiry and permission', async ({ page, api }) => {
     let body: Record<string, unknown> | undefined;
 
     api.post('/pipelines/:id/tokens', req => {
@@ -157,7 +156,7 @@ test.describe('pipeline pages (v2)', () => {
     await expect.poll(() => body).toMatchObject({ name: 'e2e', expiresAt: '', options: { permission: 'execute' } });
   });
 
-  test('settings toggles save the pipeline', REACT_ONLY, async ({ page, api }) => {
+  test('settings toggles save the pipeline', async ({ page, api }) => {
     let body: { settings?: Record<string, unknown> } | undefined;
 
     api.put('/pipelines/:id', req => {
@@ -170,14 +169,14 @@ test.describe('pipeline pages (v2)', () => {
     await expect.poll(() => body?.settings?.filterSchedulerEvents).toBe(true);
   });
 
-  test('settings sub pages render', REACT_ONLY, async ({ page }) => {
+  test('settings sub pages render', async ({ page }) => {
     for (const section of ['jobs', 'cache', 'metrics', 'preferences']) {
       await page.goto(`${base}/settings/${section}`);
       await expect(page.locator('.settings-tabs .nav-link.active')).toBeVisible();
     }
   });
 
-  test('settings pipeline tab shows the Ember cards', REACT_ONLY, async ({ page }) => {
+  test('settings pipeline tab shows the pipeline cards', async ({ page }) => {
     await page.goto(`${base}/settings`);
     for (const title of ['Pipeline alias', 'Sync Pipeline', 'Delete this pipeline']) {
       await expect(page.locator('.settings-card-title', { hasText: title })).toBeVisible();
@@ -185,7 +184,7 @@ test.describe('pipeline pages (v2)', () => {
     await expect(page.locator('#settings-delete')).toHaveCSS('border-top-width', '1px');
   });
 
-  test('metrics shows a chart for the range', REACT_ONLY, async ({ page, api }) => {
+  test('metrics shows a chart for the range', async ({ page, api }) => {
     api.get('/pipelines/:id/metrics', () => [200, mockMetrics]);
     await page.goto(`${base}/metrics`);
     await expect(page.locator('svg.metrics-chart')).toBeVisible();
@@ -197,7 +196,7 @@ test.describe('pipeline pages (v2)', () => {
   });
 
   for (const viewport of VIEWPORTS) {
-    test(`metrics does not scroll the page at ${viewport.width}x${viewport.height}`, REACT_ONLY, async ({ page, api }) => {
+    test(`metrics does not scroll the page at ${viewport.width}x${viewport.height}`, async ({ page, api }) => {
       api.get('/pipelines/:id/metrics', () => [200, mockMetrics]);
       await page.setViewportSize(viewport);
       await page.goto(`${base}/metrics`);
@@ -206,7 +205,7 @@ test.describe('pipeline pages (v2)', () => {
     });
   }
 
-  test('child pipelines list and start all', REACT_ONLY, async ({ page, api }) => {
+  test('child pipelines list and start all', async ({ page, api }) => {
     let started = false;
 
     api.post('/pipelines/:id/startall', () => {
@@ -224,7 +223,7 @@ test.describe('pipeline pages (v2)', () => {
 
   for (const viewport of VIEWPORTS) {
     for (const path of ['events/1', 'jobs', 'secrets', 'settings']) {
-      test(`${path} does not scroll the page at ${viewport.width}x${viewport.height}`, REACT_ONLY, async ({ page }) => {
+      test(`${path} does not scroll the page at ${viewport.width}x${viewport.height}`, async ({ page }) => {
         await page.setViewportSize(viewport);
         await page.goto(`${base}/${path}`);
         await expect(page.locator('.pipeline-header')).toBeVisible();

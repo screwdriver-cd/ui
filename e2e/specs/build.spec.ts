@@ -1,9 +1,8 @@
 import { expect, test } from '../support/app';
 import { BUILD_URL, registerBuild } from '../support/fixtures';
 import { expectNoPageScroll, VIEWPORTS } from '../support/no-scroll';
-import { REACT_ONLY } from '../support/ember';
 
-test.describe('build page', REACT_ONLY, () => {
+test.describe('build page', () => {
   test('opens the failed step and shows its log', async ({ page, api }) => {
     registerBuild(api);
     await page.goto(BUILD_URL);

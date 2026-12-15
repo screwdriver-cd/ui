@@ -3,10 +3,7 @@ import { PIPELINE_ID } from '../support/mocks/pipeline';
 import { EventFeed } from '../support/event-feed';
 import { EventRail } from '../support/pages/event-rail';
 import { expect, test } from '../support/app';
-import { REACT_ONLY } from '../support/ember';
 import type { RouteTable } from '../support/route-table';
-
-// Ember v2 only badges the card; the jump buttons are new in React.
 
 const eventUrl = (id: number) => `/v2/pipelines/${PIPELINE_ID}/events/${id}`;
 const card = (rail: EventRail, id: number) => rail.cards.filter({ hasText: `Event: ${id}` }).first();
@@ -24,7 +21,7 @@ function runningFeed(api: RouteTable, count: number) {
   ]);
 }
 
-test.describe('rail jumps', REACT_ONLY, () => {
+test.describe('rail jumps', () => {
   test('Last successful opens an event outside the loaded window', async ({ page, api }) => {
     runningFeed(api, 60);
     api.get('/pipelines/:id/lastSuccessfulEvent', () => [200, { id: 12 }]);
@@ -65,7 +62,7 @@ test.describe('rail jumps', REACT_ONLY, () => {
   });
 });
 
-test('a newer event that succeeds in view takes the Last successful badge', REACT_ONLY, async ({ page, api }) => {
+test('a newer event that succeeds in view takes the Last successful badge', async ({ page, api }) => {
   // Every feed build is SUCCESS, so event 60 succeeds once its card has its builds.
   new EventFeed(60).register(api);
   api.get('/pipelines/:id/lastSuccessfulEvent', () => [200, { id: 58 }]);

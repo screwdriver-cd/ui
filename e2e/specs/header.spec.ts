@@ -1,5 +1,4 @@
 import { expect, test } from '../support/app';
-import { REACT_ONLY } from '../support/ember';
 import { header } from '../support/pages/header';
 import { guestJwtSession } from '../support/sessions';
 
@@ -34,8 +33,8 @@ test.describe('header', () => {
     await expect(page.getByText('org/repo-1')).toBeVisible();
   });
 
-  test('Enter that confirms an IME candidate does not leave the page', REACT_ONLY, async ({ page }) => {
-    // React only: Ember has no IME guard, but a synthetic composition event does not reproduce it there; verified by code reading only.
+  test('Enter that confirms an IME candidate does not leave the page', async ({ page }) => {
+    // A synthetic composition event does not reproduce the real IME Enter; this is verified by code reading only.
     await page.goto('/validator');
     await header(page).openSearch();
     const box = header(page).searchBox();
@@ -67,8 +66,7 @@ test.describe('header', () => {
   test.describe('avatar setting', () => {
     test.use({ appConfig: { SHOW_AVATAR: 'true' } });
 
-    test('the profile menu shows an avatar badge when SHOW_AVATAR is on', REACT_ONLY, async ({ page }) => {
-      // React only: Ember shows avatars only next to other users (user-link), not in the header.
+    test('the profile menu shows an avatar badge when SHOW_AVATAR is on', async ({ page }) => {
       await page.goto('/validator');
       await expect(page.locator('.profile-menu .avatar')).toHaveText('T');
     });
@@ -101,8 +99,7 @@ test.describe('header', () => {
     await expect(header(page).createLink()).toBeVisible();
   });
 
-  test.describe('guest session', REACT_ONLY, () => {
-    // React only: Ember treats a guest like any signed-in user (profile menu, Create Pipeline, /create).
+  test.describe('guest session', () => {
     test.use({ session: guestJwtSession });
 
     test('guests see Sign in, no Create Pipeline and no profile menu', async ({ page }) => {
@@ -127,8 +124,7 @@ test.describe('header', () => {
   });
 
   for (const locale of ['ja', 'en-XA']) {
-    test(`the header does not overflow horizontally in ${locale}`, REACT_ONLY, async ({ page }) => {
-      // React only: Ember has no Japanese or pseudo locale.
+    test(`the header does not overflow horizontally in ${locale}`, async ({ page }) => {
       await page.setViewportSize({ width: 1280, height: 720 });
       await page.goto(`/validator?locale=${locale}`);
       await expect(page.getByRole('banner')).toBeVisible();

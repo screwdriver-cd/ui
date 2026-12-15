@@ -1,5 +1,4 @@
 import { expect, test } from '../support/app';
-import { REACT_ONLY } from '../support/ember';
 import { ui } from '../support/pages/ui';
 
 const tokens = [{ id: 1, name: 'ci', description: 'for ci', lastUsed: null, expiresAt: null, options: { permission: 'read' } }];
@@ -11,8 +10,7 @@ test.describe('user settings', () => {
     await expect(page).toHaveURL(/\/user-settings\/preferences$/);
   });
 
-  // React only: Ember saves its job name length setting instead (specs/ember-only.spec.ts).
-  test('saving preferences PUTs the settings, keeping the job name length', REACT_ONLY, async ({ page, api }) => {
+  test('saving preferences PUTs the settings, keeping the job name length', async ({ page, api }) => {
     let body: { settings?: Record<string, unknown> } = {};
 
     api.get('/users/settings', () => [200, { displayJobNameLength: 30 }]);
@@ -22,7 +20,7 @@ test.describe('user settings', () => {
       return [200, {}];
     });
     await page.goto('/user-settings/preferences');
-    // There is no job name length setting (the graph fits names itself), but Ember's value is kept.
+    // There is no job name length setting (the graph fits names itself), but a value saved earlier is kept.
     await expect(page.getByRole('spinbutton')).toHaveCount(0);
     await page.getByRole('combobox', { name: 'Timestamp format' }).selectOption('UTC');
     await page.getByRole('button', { name: 'Save' }).click();
@@ -31,8 +29,7 @@ test.describe('user settings', () => {
     expect(body.settings?.timestampFormat).toBe('UTC');
   });
 
-  test('the language is chosen in the header, not in the preferences', REACT_ONLY, async ({ page }) => {
-    // React only: Ember has no language selector (English only).
+  test('the language is chosen in the header, not in the preferences', async ({ page }) => {
     await page.goto('/user-settings/preferences');
     await expect(page.getByRole('combobox', { name: 'Language' })).toHaveCount(0);
     await page.getByRole('button', { name: 'Language' }).click();
@@ -64,7 +61,7 @@ test.describe('user settings', () => {
       return [204, undefined];
     });
     await page.goto('/user-settings/access-tokens');
-    await ui(page).deleteTokenButton('ci', 'for ci').click();
+    await ui(page).deleteTokenButton('ci').click();
 
     const dialog = page.getByRole('dialog');
     const confirm = dialog.getByRole('button', { name: 'Delete token' });
@@ -80,8 +77,8 @@ test.describe('user settings', () => {
     { width: 1440, height: 900 },
     { width: 1920, height: 1080 }
   ]) {
-    // React only: no page scroll is a rewrite requirement (Ember scrolls the page).
-    test(`does not scroll the page at ${viewport.width}x${viewport.height}`, REACT_ONLY, async ({ page, api }) => {
+    // The page itself must not scroll: only its inner regions do.
+    test(`does not scroll the page at ${viewport.width}x${viewport.height}`, async ({ page, api }) => {
       api.get('/tokens', () => [200, Array.from({ length: 40 }, (_v, i) => ({ ...tokens[0], id: i + 1, name: `t${i}` }))]);
       await page.setViewportSize(viewport);
       await page.goto('/user-settings/access-tokens');

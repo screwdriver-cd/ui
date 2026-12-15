@@ -24,6 +24,7 @@ async function seedSession(page: Page, session: Session | null) {
         sessionStorage.setItem('e2e-seeded', '1');
         if (data) {
           localStorage.setItem(
+            // Same storage key and shape as the previous UI, so existing logins survive the cutover.
             'ember_simple_auth-session',
             JSON.stringify({
               authenticated: {
@@ -40,8 +41,7 @@ async function seedSession(page: Page, session: Session | null) {
 }
 
 /**
- * Endpoints the app calls that the routes copied from the Ember app's Pretender mocks never
- * covered (Pretender silently let unhandled requests through).
+ * Endpoints the app calls that the base route table does not cover.
  */
 function gapRoutes(api: RouteTable) {
   api.get('/auth/contexts', () => [
@@ -49,8 +49,7 @@ function gapRoutes(api: RouteTable) {
     [{ context: 'github:github.com', displayName: 'github.com' }]
   ]);
   api.get('/pipelines/:id/lastSuccessfulEvent', () => [200, mockEvents[0]]);
-  // Ember's user-settings routes and create page load these up front and render
-  // nothing when they are unmocked; the React app fetches them lazily.
+  // Fetched lazily by the user-settings and create pages.
   api.get('/tokens', () => [200, []]);
   // The pipeline header's "Add to collection" dropdown loads the user's collections.
   api.get('/collections', () => [200, []]);

@@ -3,7 +3,6 @@ import { EventFeed } from '../support/event-feed';
 import { EventRail } from '../support/pages/event-rail';
 import { expect, test } from '../support/app';
 import type { RequestLogEntry } from '../support/route-table';
-import { REACT_ONLY } from '../support/ember';
 
 const BATCH = 10;
 const eventUrl = (id: number) => `/v2/pipelines/${PIPELINE_ID}/events/${id}`;
@@ -19,7 +18,7 @@ function expectContiguous(snapshots: number[][], descending = true) {
 }
 
 test.describe('event rail', () => {
-  test('selecting a visible card keeps the rail mounted and fetches no new event pages', REACT_ONLY, async ({ page, api }) => {
+  test('selecting a visible card keeps the rail mounted and fetches no new event pages', async ({ page, api }) => {
     new EventFeed(60).register(api);
     await page.goto(eventUrl(30));
     const rail = new EventRail(page);

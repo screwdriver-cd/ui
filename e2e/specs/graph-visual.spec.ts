@@ -1,6 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
 import { benchUrl, ensureGraphServer, GRAPH } from './graph-server';
-import { REACT_ONLY } from '../support/ember';
 
 // Visual baselines and rendering checks for the workflow graph's bench page.
 // Screenshots also need E2E_VISUAL=1, like specs/visual.spec.ts: baselines are per platform
@@ -26,7 +25,7 @@ async function open(page: Page, fixture: string, locale: 'en' | 'ja') {
 }
 
 for (const locale of LOCALES) {
-  test.describe(`workflow graph visual (${locale})`, REACT_ONLY, () => {
+  test.describe(`workflow graph visual (${locale})`, () => {
     for (const fixture of FIXTURES) {
       test(`${fixture}`, async ({ page }) => {
         test.skip(!VISUAL, 'set E2E_VISUAL=1 to compare screenshots (see e2e/README.md)');
@@ -50,7 +49,7 @@ for (const locale of LOCALES) {
   });
 }
 
-test.describe('workflow graph content', REACT_ONLY, () => {
+test.describe('workflow graph content', () => {
   test('uses the screwdriver icon font from the same origin', async ({ page }) => {
     const fontRequests: string[] = [];
 

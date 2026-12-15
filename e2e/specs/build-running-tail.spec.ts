@@ -1,5 +1,4 @@
 import { expect, test } from '../support/app';
-import { REACT_ONLY } from '../support/ember';
 import { BUILD_ID, BUILD_URL, registerBuild } from '../support/fixtures';
 
 // Tail-first loading of a long log whose step is still running: a React addition.
@@ -8,7 +7,7 @@ const START = 6000;
 
 test.use({ appConfig: { LOG_RELOAD_TIMER: 300 } });
 
-test.describe('tail-first logs of a running step', REACT_ONLY, () => {
+test.describe('tail-first logs of a running step', () => {
   test('opens at the tail, follows new lines, and leaves the reader alone after scrolling up', async ({ page, api }) => {
     let total = START;
 

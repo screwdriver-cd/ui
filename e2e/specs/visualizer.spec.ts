@@ -1,5 +1,4 @@
 import { expect, test } from '../support/app';
-import { REACT_ONLY } from '../support/ember';
 import { VIEWPORTS, expectNoPageScroll } from '../support/no-scroll';
 
 const pipeline = (id: number, name: string, nodes: string[], edges: [string, string][]) => ({
@@ -25,8 +24,7 @@ test.describe('pipeline visualizer', () => {
     api.get('/pipelines/102', () => [200, two]);
   });
 
-  test('searching and selecting shows the pipeline and its connections', REACT_ONLY, async ({ page }) => {
-    // React only: Ember uses an ember-power-select with a 1s debounce; covered by the deep-link spec below.
+  test('searching and selecting shows the pipeline and its connections', async ({ page }) => {
     await page.goto('/pipeline-visualizer');
     await page.getByPlaceholder(/search pipeline/i).fill('one');
     await page.getByRole('button', { name: 'org/one' }).first().click();
@@ -36,8 +34,8 @@ test.describe('pipeline visualizer', () => {
   });
 
   for (const viewport of VIEWPORTS) {
-    // React only: no page scroll is a rewrite requirement (Ember scrolls the page).
-    test(`does not scroll the page at ${viewport.width}x${viewport.height}`, REACT_ONLY, async ({ page }) => {
+    // The page itself must not scroll: only its inner regions do.
+    test(`does not scroll the page at ${viewport.width}x${viewport.height}`, async ({ page }) => {
       await page.setViewportSize(viewport);
       await page.goto('/pipeline-visualizer?selectedPipelineId=101&selectedConnectedPipelineId=101');
       await expect(page.getByRole('button', { name: 'org/two' })).toBeVisible();

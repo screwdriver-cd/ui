@@ -1,8 +1,6 @@
 import { defineConfig } from '@playwright/test';
-import { isEmber } from './support/ember';
 
-// Defaults to the React preview on 5203 (see README.md); point E2E_BASE_URL at another build,
-// e.g. `ember serve` for `npm run test:ember`.
+// Defaults to the preview server on 5203 (see README.md); point E2E_BASE_URL at another build.
 const baseURL = process.env.E2E_BASE_URL ?? 'http://localhost:5203';
 
 export default defineConfig({
@@ -11,9 +9,6 @@ export default defineConfig({
   // suite: `npm run test:visual` (E2E_VISUAL=1). See README.md.
   snapshotPathTemplate: '{testDir}/../snapshots/{arg}-{projectName}-{platform}{ext}',
   expect: { toHaveScreenshot: { animations: 'disabled', caret: 'hide' } },
-  // An Ember run (E2E_FRAMEWORK=ember) leaves out the rewrite's own tests, and a React run Ember's;
-  // see support/ember.ts.
-  grepInvert: isEmber ? /@react-only/ : /@ember-only/,
   fullyParallel: true,
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',

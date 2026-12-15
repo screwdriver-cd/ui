@@ -1,5 +1,4 @@
 import type { Page } from '@playwright/test';
-import { emberHeader, isEmber } from '../ember';
 
 /** App header. */
 export function header(page: Page) {
@@ -18,7 +17,6 @@ export function header(page: Page) {
     profileToggle: () => page.getByRole('button', { name: 'Profile' }),
     userSettingsLink: () => page.getByRole('link', { name: 'User Settings' }),
     signOut: () => page.getByRole('button', { name: 'Sign out' }),
-    createLink: () => page.getByRole('link', { name: 'Create Pipeline' }),
-    ...(isEmber ? emberHeader(page) : {})
+    createLink: () => page.getByRole('link', { name: 'Create Pipeline' })
   };
 }

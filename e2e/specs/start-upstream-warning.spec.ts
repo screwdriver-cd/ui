@@ -1,7 +1,6 @@
 import { DEFAULT_EVENT_ID } from '../support/mocks/events';
 import { PIPELINE_ID } from '../support/mocks/pipeline';
 import { expect, test } from '../support/app';
-import { REACT_ONLY } from '../support/ember';
 
 // The upstream-failed warning is a React addition (plan item #1497).
 
@@ -27,7 +26,7 @@ async function openStartDialog(page: import('@playwright/test').Page, node: stri
   await expect(page.locator('#start-event-modal')).toBeVisible();
 }
 
-test.describe('start dialog upstream warning', REACT_ONLY, () => {
+test.describe('start dialog upstream warning', () => {
   test('warns when an upstream build of the event failed', async ({ page, api }) => {
     api.get('/events/:id/builds', () => [200, [build(1, MAIN, 'FAILURE')]]);
     await page.goto(eventUrl);

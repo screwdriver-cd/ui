@@ -3,8 +3,8 @@ import { resolve } from 'node:path';
 
 /**
  * The graph specs drive the dev-only bench page of the workflow-graph feature
- * (web/src/features/workflow-graph/bench). They do not depend on the Ember
- * or app server: this starts `npx vite --host 127.0.0.1 --port 5201 --strictPort` in ../web if
+ * (src/features/workflow-graph/bench). They do not depend on the app server:
+ * this starts `npx vite --host 127.0.0.1 --port 5201 --strictPort` at the repo root if
  * nothing answers on that port yet, and leaves it running for the next run
  * (stop it with `pkill -f "vite.*--port 5201"`). Set E2E_GRAPH_URL to use a
  * server you started yourself.
@@ -33,7 +33,7 @@ export async function ensureGraphServer(timeoutMs = 90_000): Promise<void> {
 
   if (!process.env.E2E_GRAPH_URL) {
     const child = spawn('npx', ['vite', '--host', '127.0.0.1', '--port', String(GRAPH_PORT), '--strictPort'], {
-      cwd: resolve(__dirname, '../../web'),
+      cwd: resolve(__dirname, '../..'),
       detached: true,
       stdio: 'ignore',
       env: { ...process.env }
