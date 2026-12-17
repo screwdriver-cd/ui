@@ -1,9 +1,0 @@
-@import '../pipeline-graph-nav/styles.scss';
-
-& {
-  margin-left: 10px;
-  height: calc(100% - $pipeline-graph-nav-height);
-  overflow: auto;
-  background-color: $grey-200;
-  padding: 10px 0;
-}
