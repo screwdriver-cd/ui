@@ -5,37 +5,23 @@
 /tmp/
 
 # dependencies
-/bower_components/
 /node_modules/
+
+# test output (e2e/ has its own .gitignore)
+/coverage/
 
 # misc
 /.env*
-/.husky/_
 /.pnp*
-/.sass-cache
 /.eslintcache
-/connect.lock
-/coverage/
-/libpeerconnection.log
 /npm-debug.log*
-/testem.log
 /yarn-error.log
-
-# ember-try
-/.node_modules.ember-try/
-/bower.json.ember-try
-/npm-shrinkwrap.json.ember-try
-/package.json.ember-try
-/package-lock.json.ember-try
-/yarn.lock.ember-try
 
 .DS_STORE
 .*.swp
-.travis.yml
+
+# local-only dev server config (see README: "Running against a real API")
 config/local.js
 
 Dockerfile.local
 ssl
-
-# broccoli-debug
-/DEBUG/
